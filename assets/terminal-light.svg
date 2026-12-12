@@ -123,10 +123,10 @@
       <text x="384" y="237" class="mono" font-size="12.5" fill="#18181b">dariushectorgorun.xyz</text>
 
       <text x="264" y="262" class="mono" font-size="12.5" fill="#71717a">activity</text>
-      <text id="stat-activity" x="384" y="262" class="mono" font-size="12.5" fill="#27272a">4 public repos · 30 contributions</text>
+      <text id="stat-activity" x="384" y="262" class="mono" font-size="12.5" fill="#27272a">4 public repos · 38 contributions</text>
 
       <text x="264" y="287" class="mono" font-size="12.5" fill="#71717a">latest</text>
-      <text id="stat-latest" x="384" y="287" class="mono" font-size="12.5" fill="#27272a">dariushectorgorun.github.io · Dec 05</text>
+      <text id="stat-latest" x="384" y="287" class="mono" font-size="12.5" fill="#27272a">rust · Dec 12</text>
     </g>
 
     <!-- Monochrome neofetch palette swatches -->
