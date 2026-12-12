@@ -1,0 +1,65 @@
+name: Update Profile Assets
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update terminal card stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+        run: python3 scripts/update_profile.py
+
+      - name: Commit updated terminal SVGs
+        run: |
+          if ! git diff --quiet assets/terminal-dark.svg assets/terminal-light.svg; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/terminal-dark.svg assets/terminal-light.svg
+            git commit -m "chore: refresh live terminal profile stats"
+            git push origin main
+          fi
+
+      - name: Generate monochrome contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          outputs: |
+            dist/snake-dark.svg?palette=github-dark&color_snake=#ffffff&color_dots=#16161a,#3f3f46,#71717a,#a1a1aa,#ededed
+            dist/snake-light.svg?palette=github-light&color_snake=#09090b&color_dots=#ebedf0,#d4d4d8,#a1a1aa,#52525b,#18181b
+
+      - name: Publish monochrome snake to output branch
+        run: |
+          mkdir -p /tmp/snk-out
+          cp dist/snake-dark.svg /tmp/snk-out/snake-dark.svg
+          cp dist/snake-light.svg /tmp/snk-out/snake-light.svg
+
+          git checkout --orphan output
+          git rm -rf . || true
+          rm -rf dist
+
+          cp /tmp/snk-out/snake-dark.svg snake-dark.svg
+          cp /tmp/snk-out/snake-light.svg snake-light.svg
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snake-dark.svg snake-light.svg
+          git commit -m "chore: update monochrome contribution snake"
+          git push --force origin output
