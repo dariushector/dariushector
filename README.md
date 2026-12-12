@@ -1,16 +1,25 @@
-## Hi there 👋
+<p align="center">
+  <a href="https://dariushectorgorun.xyz">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg">
+      <img alt="Darius Hector Gorun — Developer building software from the ground up" src="./assets/header-dark.svg" width="100%">
+    </picture>
+  </a>
+</p>
 
-<!--
-**dariushector/dariushector** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/terminal-light.svg">
+    <img alt="dariushector — Terminal profile" src="./assets/terminal-dark.svg" width="100%">
+  </picture>
+</p>
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <sub>
+    <a href="https://dariushectorgorun.xyz">dariushectorgorun.xyz</a>
+    &nbsp;&middot;&nbsp;
+    <a href="https://github.com/dariushector?tab=repositories">repositories</a>
+  </sub>
+</p>
